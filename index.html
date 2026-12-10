@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — Rian Hardi Prabowo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#060913', // Hitam pekat kebiruan (background utama)
+                            900: '#0B1120', // Hitam elegan (card & section)
+                            800: '#131C31', // Border & hover state
+                            700: '#1E293B',
+                        },
+                        electric: {
+                            400: '#60A5FA',
+                            500: '#3B82F6', // Biru utama
+                            600: '#2563EB', // Biru tombol
+                            700: '#1D4ED8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar tema Biru - Hitam */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+
+        /* Pola grid halus untuk latar belakang hero */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-obsidian-950 text-slate-200 font-sans antialiased selection:bg-electric-600 selection:text-white">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-obsidian-950/85 backdrop-blur-md border-b border-obsidian-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="text-xl md:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-electric-500 to-electric-700 text-white flex items-center justify-center text-sm font-mono font-bold shadow-lg shadow-electric-600/25">
+                        RH
+                    </span>
+                    <span>Rian<span class="text-electric-500">.</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-electric-400 transition-colors">About Me</a>
+                    <a href="#education" class="hover:text-electric-400 transition-colors">Education</a>
+                    <a href="#experience" class="hover:text-electric-400 transition-colors">Experience & Project</a>
+                    <a href="#skills" class="hover:text-electric-400 transition-colors">Skills</a>
+                    <a href="#kontak" class="px-5 py-2.5 rounded-xl bg-electric-600 text-white font-semibold hover:bg-electric-500 transition-all shadow-lg shadow-electric-600/20">
+                        Kontak & Kolaborasi
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:bg-obsidian-800 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900 border-b border-obsidian-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#about" class="block px-4 py-2.5 rounded-xl text-slate-200 font-medium hover:bg-obsidian-800">About Me</a>
+            <a href="#education" class="block px-4 py-2.5 rounded-xl text-slate-200 font-medium hover:bg-obsidian-800">Education</a>
+            <a href="#experience" class="block px-4 py-2.5 rounded-xl text-slate-200 font-medium hover:bg-obsidian-800">Work Experience & Project</a>
+            <a href="#skills" class="block px-4 py-2.5 rounded-xl text-slate-200 font-medium hover:bg-obsidian-800">Skills</a>
+            <a href="#kontak" class="block px-4 py-3 mt-2 text-center rounded-xl bg-electric-600 text-white font-semibold">Kontak & Kolaborasi</a>
+        </div>
+    </header>
+
+    <!-- ==================== 1. HERO / ABOUT ME ==================== -->
+    <section id="about" class="relative overflow-hidden py-14 md:py-24 bg-grid-pattern">
+        <!-- Cahaya biru halus di latar belakang -->
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-electric-600/15 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-10 w-80 h-80 bg-blue-900/20 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Kolom Kiri: Perkenalan & About Me -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian-900 border border-electric-500/30 text-electric-400 text-xs sm:text-sm font-mono">
+                        <span class="w-2 h-2 rounded-full bg-electric-500 animate-pulse"></span>
+                        IT Support • Administrasi & Operasional
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight">
+                        Halo, Saya <br class="hidden sm:inline" />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric-400 via-blue-400 to-indigo-400">
+                            Rian Hardi Prabowo
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Lulusan SMK jurusan <strong class="text-white font-semibold">Rekayasa Perangkat Lunak</strong> yang disiplin, teliti, dan memiliki daya tahan kerja tinggi. Berpengalaman dalam administrasi perkantoran, operasional produksi, instalasi serta perawatan sistem operasi (<span class="text-electric-400 font-mono text-sm">Windows & Arch Linux</span>), manajemen server, dan pengembangan web dasar (<span class="text-electric-400 font-mono text-sm">HTML, CSS, Laravel</span>). Terbiasa bekerja sesuai standar operasional (SOP) dan siap berkontribusi penuh di lingkungan kerja teknis maupun operasional.
+                    </p>
+
+                    <!-- Info Singkat Lokasi & Email -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 text-xs sm:text-sm text-slate-300 pt-1">
+                        <span class="inline-flex items-center gap-2 bg-obsidian-900 px-4 py-2 rounded-xl border border-obsidian-800">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-electric-400"></i>
+                            Ajibarang, Kab. Banyumas, Jawa Tengah
+                        </span>
+                        <span class="inline-flex items-center gap-2 bg-obsidian-900 px-4 py-2 rounded-xl border border-obsidian-800">
+                            <i data-lucide="phone" class="w-4 h-4 text-electric-400"></i>
+                            +62 882-3263-0961
+                        </span>
+                    </div>
+
+                    <!-- Tombol CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-3">
+                        <a href="#kontak" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-electric-600 text-white font-semibold hover:bg-electric-500 transition-all shadow-lg shadow-electric-600/25 flex items-center justify-center gap-2">
+                            <span>Hubungi & Kolaborasi</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#education" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-obsidian-900 text-slate-200 border border-obsidian-700 font-semibold hover:border-electric-500/50 hover:text-white transition-all flex items-center justify-center gap-2">
+                            <span>Lihat Riwayat & Pengalaman</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Foto Profil (Siap Edit di GitHub) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-64 sm:w-72 md:w-80">
+                        <!-- Aksen bingkai belakang biru-hitam -->
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-electric-600 to-blue-900 rounded-3xl blur opacity-40"></div>
+                        <div class="absolute inset-0 bg-electric-600/20 rounded-3xl transform rotate-3 translate-x-2 translate-y-2 border border-electric-500/20"></div>
+                        
+                        <!-- Container Foto Profil Rasio 4:5 (Proporsional & Rapi) -->
+                        <!-- PANDUAN EDIT GITHUB: Ganti src="..." di bawah ini dengan nama file foto profil Rian (misal: src="profil.jpg") -->
+                        <div class="relative aspect-[4/5] w-full rounded-3xl overflow-hidden bg-obsidian-900 border-2 border-obsidian-700 shadow-2xl group">
+                            <img 
+                                id="profile-photo"
+                                src="https://placehold.co/800x1000/0B1120/60A5FA?text=Foto+Profil+Rian%0A(Edit+di+GitHub)" 
+                                onerror="this.src='https://placehold.co/800x1000/0B1120/60A5FA?text=Foto+Profil'"
+                                alt="Foto Profil Rian Hardi Prabowo" 
+                                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <!-- Badge Nama di Bawah Foto -->
+                            <div class="absolute bottom-3 inset-x-3 bg-obsidian-950/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-obsidian-700/80 text-center">
+                                <p class="text-sm font-bold text-white">Rian Hardi Prabowo</p>
+                                <p class="text-xs font-mono text-electric-400 mt-0.5">IT Support & Operasional</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. EDUCATION ==================== -->
+    <section id="education" class="py-16 md:py-20 bg-obsidian-900/60 border-y border-obsidian-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-mono uppercase tracking-widest text-electric-400">Latar Belakang Pendidikan</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1.5">Education</h2>
+            </div>
+
+            <div class="bg-obsidian-950 rounded-3xl p-6 sm:p-8 border border-obsidian-800 hover:border-electric-500/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-electric-600/15 border border-electric-500/30 text-electric-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">SMK Ma'arif NU 1 Ajibarang</h3>
+                        <p class="text-electric-400 font-medium text-sm sm:text-base mt-0.5">Jurusan Rekayasa Perangkat Lunak (RPL)</p>
+                    </div>
+                </div>
+                <span class="self-start sm:self-center px-4 py-1.5 rounded-full bg-electric-600 text-white text-xs font-mono font-bold shadow">
+                    2021 — 2024
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. WORK EXPERIENCE & PROJECT ==================== -->
+    <section id="experience" class="py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-electric-400">Rekam Jejak & Proyek</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1.5">Work Experience & Project</h2>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">Pengalaman kerja profesional di bidang administrasi, operasional produksi, hingga pengembangan & administrasi server.</p>
+            </div>
+
+            <div class="space-y-6">
+                
+                <!-- Pengalaman 1: PT CAZH -->
+                <div class="bg-obsidian-900 rounded-3xl p-6 sm:p-8 border border-obsidian-800 hover:border-electric-500/40 transition-all shadow-lg">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-obsidian-800 pb-5 mb-5">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="p-2 rounded-xl bg-electric-600/15 text-electric-400">
+                                    <i data-lucide="building-2" class="w-5 h-5"></i>
+                                </span>
+                                <h3 class="text-xl sm:text-2xl font-bold text-white">Intern — Administrasi, Operasional & Multimedia</h3>
+                            </div>
+                            <p class="text-electric-400 font-semibold text-sm sm:text-base mt-1.5 sm:pl-11">PT CAZH</p>
+                        </div>
+                        <span class="self-start sm:self-center px-4 py-1.5 rounded-full bg-electric-600/15 border border-electric-500/30 text-electric-400 text-xs font-mono font-semibold">
+                            6 Bulan
+                        </span>
+                    </div>
+
+                    <ul class="space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-electric-500 shrink-0 mt-0.5"></i>
+                            <span>Membantu penyelesaian tugas-tugas administrasi dan operasional harian perusahaan secara rapi, akurat, dan tepat waktu.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-electric-500 shrink-0 mt-0.5"></i>
+                            <span>Memproduksi serta menyunting materi video dan merancang poster promosi untuk kebutuhan komunikasi perusahaan.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-electric-500 shrink-0 mt-0.5"></i>
+                            <span>Menjalankan distribusi dan pengantaran barang/dokumen ke tujuan dengan tingkat ketepatan waktu dan keamanan tinggi.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-electric-500 shrink-0 mt-0.5"></i>
+                            <span>Menyelesaikan program pelatihan kerja terstruktur dan meraih sertifikasi resmi dari perusahaan.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pengalaman 2: Pabrik Korset -->
+                <div class="bg-obsidian-900 rounded-3xl p-6 sm:p-8 border border-obsidian-800 hover:border-electric-500/40 transition-all shadow-lg">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-obsidian-800 pb-5 mb-5">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="p-2 rounded-xl bg-electric-600/15 text-electric-400">
+                                    <i data-lucide="settings" class="w-5 h-5"></i>
+                                </span>
+                                <h3 class="text-xl sm:text-2xl font-bold text-white">Operator Produksi</h3>
+                            </div>
+                            <p class="text-electric-400 font-semibold text-sm sm:text-base mt-1.5 sm:pl-11">Pabrik Korset</p>
+                        </div>
+                        <span class="self-start sm:self-center px-4 py-1.5 rounded-full bg-electric-600/15 border border-electric-500/30 text-electric-400 text-xs font-mono font-semibold">
+                            5 Bulan
+                        </span>
+                    </div>
+
+                    <ul class="space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-electric-500 shrink-0 mt-0.5"></i>
+                            <span>Mengoperasikan mesin pemintal benang dengan teliti sesuai standar kualitas dan prosedur keselamatan kerja (SOP).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-electric-500 shrink-0 mt-0.5"></i>
+                            <span>Menjaga kelancaran proses produksi serta segera melaporkan kendala teknis mesin guna mencegah hambatan operasional.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-electric-500 shrink-0 mt-0.5"></i>
+                            <span>Bekerja secara konsisten selama 12 jam sehari dengan tingkat kedisiplinan dan fokus kerja yang tinggi.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pengalaman 3: Administrator & Developer Server -->
+                <div class="bg-obsidian-900 rounded-3xl p-6 sm:p-8 border border-obsidian-800 hover:border-electric-500/40 transition-all shadow-lg">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-obsidian-800 pb-5 mb-5">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="p-2 rounded-xl bg-electric-600/15 text-electric-400">
+                                    <i data-lucide="server" class="w-5 h-5"></i>
+                                </span>
+                                <h3 class="text-xl sm:text-2xl font-bold text-white">Administrator & Developer Server</h3>
+                            </div>
+                            <p class="text-electric-400 font-semibold text-sm sm:text-base mt-1.5 sm:pl-11">Proyek Mandiri (FiveM & Minecraft)</p>
+                        </div>
+                        <span class="self-start sm:self-center px-4 py-1.5 rounded-full bg-obsidian-800 border border-obsidian-700 text-slate-300 text-xs font-mono font-semibold">
+                            Independent Project
+                        </span>
+                    </div>
+
+                    <ul class="space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-electric-500 shrink-0 mt-0.5"></i>
+                            <span>Membangun, mengonfigurasi, dan memelihara stabilitas server komunitas multi-pemain secara berkala sebagai administrator dan pemilik server.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-electric-500 shrink-0 mt-0.5"></i>
+                            <span>Mengelola pengaturan database, skrip mekanik permainan, serta pemecahan masalah (<em>troubleshooting</em>) teknis.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SKILLS ==================== -->
+    <section id="skills" class="py-16 md:py-24 bg-obsidian-900/60 border-t border-obsidian-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-electric-400">Keahlian Teknis & Operasional</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1.5">Skills</h2>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">Kombinasi kemampuan IT Support, administrasi server, operasional lapangan sesuai SOP, dan perkantoran.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Skill 1: IT Support & Sistem -->
+                <div class="bg-obsidian-950 rounded-3xl p-6 sm:p-7 border border-obsidian-800 hover:border-electric-500/40 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-2xl bg-electric-600/15 border border-electric-500/20 text-electric-400 flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">IT Support & Sistem</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                        Instalasi, konfigurasi, perawatan, dan optimasi kinerja sistem operasi Windows serta Arch Linux; <em>troubleshooting</em> perangkat lunak.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Windows OS</span>
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Arch Linux</span>
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Troubleshooting</span>
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">System Optimization</span>
+                    </div>
+                </div>
+
+                <!-- Skill 2: Web & Server -->
+                <div class="bg-obsidian-950 rounded-3xl p-6 sm:p-7 border border-obsidian-800 hover:border-electric-500/40 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-2xl bg-electric-600/15 border border-electric-500/20 text-electric-400 flex items-center justify-center">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Web & Server</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                        Pembuatan struktur halaman (HTML & CSS), pengembangan web dasar berbasis Laravel, dan administrasi server game.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">HTML & CSS</span>
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Laravel</span>
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Database Config</span>
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Game Server Admin</span>
+                    </div>
+                </div>
+
+                <!-- Skill 3: Operasional & Logistik -->
+                <div class="bg-obsidian-950 rounded-3xl p-6 sm:p-7 border border-obsidian-800 hover:border-electric-500/40 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-2xl bg-electric-600/15 border border-electric-500/20 text-electric-400 flex items-center justify-center">
+                            <i data-lucide="truck" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Operasional & Logistik</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                        Pengoperasian mesin produksi sesuai SOP, pemantauan kualitas dasar, administrasi harian, dan distribusi barang.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Standar SOP</span>
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Quality Control</span>
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Administrasi Harian</span>
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Distribusi Logistik</span>
+                    </div>
+                </div>
+
+                <!-- Skill 4: Multimedia & Perkantoran -->
+                <div class="bg-obsidian-950 rounded-3xl p-6 sm:p-7 border border-obsidian-800 hover:border-electric-500/40 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-2xl bg-electric-600/15 border border-electric-500/20 text-electric-400 flex items-center justify-center">
+                            <i data-lucide="film" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Multimedia & Perkantoran</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                        Pengeditan video, desain poster promosi, serta pengoperasian perangkat lunak administrasi perkantoran.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Video Editing</span>
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Desain Poster</span>
+                        <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-obsidian-800 text-xs font-mono text-electric-400">Office Administration</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. KONTAK & KOLABORASI ==================== -->
+    <section id="kontak" class="py-16 md:py-24 bg-gradient-to-b from-obsidian-950 to-obsidian-900 border-t border-obsidian-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-electric-400">Mari Terhubung</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1.5">Kontak & Kolaborasi</h2>
+                <p class="text-slate-400 mt-2.5 text-sm sm:text-base">
+                    Tertarik merekrut, berdiskusi seputar IT Support, administrasi, maupun kerja sama proyek? Isi formulir di bawah dan kirim langsung ke WhatsApp atau Email saya.
+                </p>
+            </div>
+
+            <div class="bg-obsidian-950 rounded-3xl p-6 sm:p-10 border border-obsidian-800 shadow-2xl">
+                <form id="collaboration-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Nama Lengkap -->
+                        <div>
+                            <label for="sender-name" class="block text-sm font-semibold text-slate-200 mb-2">
+                                Nama Lengkap <span class="text-electric-400">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="sender-name" 
+                                required
+                                placeholder="Masukkan nama Anda"
+                                class="w-full px-4 py-3.5 rounded-xl bg-obsidian-900 border border-obsidian-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-electric-500 focus:border-transparent transition-all text-sm"
+                            />
+                        </div>
+
+                        <!-- Instansi / Perusahaan -->
+                        <div>
+                            <label for="sender-org" class="block text-sm font-semibold text-slate-200 mb-2">
+                                Instansi / Perusahaan
+                            </label>
+                            <input 
+                                type="text" 
+                                id="sender-org" 
+                                placeholder="Nama perusahaan atau instansi"
+                                class="w-full px-4 py-3.5 rounded-xl bg-obsidian-900 border border-obsidian-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-electric-500 focus:border-transparent transition-all text-sm"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Subjek / Keperluan -->
+                    <div>
+                        <label for="sender-subject" class="block text-sm font-semibold text-slate-200 mb-2">
+                            Subjek / Keperluan <span class="text-electric-400">*</span>
+                        </label>
+                        <select 
+                            id="sender-subject"
+                            class="w-full px-4 py-3.5 rounded-xl bg-obsidian-900 border border-obsidian-700 text-white focus:outline-none focus:ring-2 focus:ring-electric-500 focus:border-transparent transition-all text-sm"
+                        >
+                            <option value="Peluang Kerja / Rekrutmen">Peluang Kerja / Rekrutmen (IT Support / Admin / Operasional)</option>
+                            <option value="Kolaborasi Proyek Web / Server">Kolaborasi Proyek Web / Server</option>
+                            <option value="Jasa Multimedia / Desain & Editing">Jasa Multimedia / Desain & Editing</option>
+                            <option value="Keperluan Lainnya">Keperluan Lainnya</option>
+                        </select>
+                    </div>
+
+                    <!-- Pesan Detail -->
+                    <div>
+                        <label for="sender-message" class="block text-sm font-semibold text-slate-200 mb-2">
+                            Pesan Detail <span class="text-electric-400">*</span>
+                        </label>
+                        <textarea 
+                            id="sender-message" 
+                            rows="4" 
+                            required
+                            placeholder="Tuliskan detail tawaran kerja, kebutuhan proyek, atau pesan yang ingin Anda sampaikan..."
+                            class="w-full px-4 py-3.5 rounded-xl bg-obsidian-900 border border-obsidian-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-electric-500 focus:border-transparent transition-all text-sm"
+                        ></textarea>
+                    </div>
+
+                    <!-- Notifikasi Validasi Kustom -->
+                    <div id="form-feedback" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
+
+                    <!-- Tombol Aksi Kirim WhatsApp & Email -->
+                    <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button 
+                            type="button" 
+                            onclick="sendToWhatsApp()"
+                            class="w-full py-3.5 px-6 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-bold shadow-lg shadow-green-500/15 transition-all flex items-center justify-center gap-2.5 text-sm sm:text-base"
+                        >
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Kirim via WhatsApp</span>
+                        </button>
+
+                        <button 
+                            type="button" 
+                            onclick="sendToEmail()"
+                            class="w-full py-3.5 px-6 rounded-xl bg-electric-600 hover:bg-electric-500 text-white font-bold shadow-lg shadow-electric-600/20 transition-all flex items-center justify-center gap-2.5 text-sm sm:text-base"
+                        >
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                            <span>Kirim via Email</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Info Kontak Langsung -->
+                <div class="mt-8 pt-6 border-t border-obsidian-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-electric-400"></i>
+                        <span>WhatsApp: <strong class="text-white font-mono">+62 882-3263-0961</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4 text-electric-400"></i>
+                        <span>Email: <strong class="text-white font-mono">rianhardiprabowo06@gmail.com</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-obsidian-950 border-t border-obsidian-800 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+            <p class="font-bold text-white text-base">Rian Hardi Prabowo</p>
+            <p class="text-center">© 2026 Rian Hardi Prabowo. All rights reserved.</p>
+            <a href="#" class="text-electric-400 hover:text-electric-300 inline-flex items-center gap-1.5 transition-colors font-medium">
+                <span>Kembali ke atas</span>
+                <i data-lucide="arrow-up" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tutup menu mobile setelah diklik
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Tampilkan pesan status validasi (tanpa alert)
+        function showFeedback(message, isError = false) {
+            const feedbackEl = document.getElementById('form-feedback');
+            feedbackEl.textContent = message;
+            feedbackEl.classList.remove('hidden', 'bg-red-500/15', 'text-red-300', 'border', 'border-red-500/30', 'bg-electric-500/15', 'text-electric-300', 'border-electric-500/30');
+            if (isError) {
+                feedbackEl.classList.add('bg-red-500/15', 'text-red-300', 'border', 'border-red-500/30');
+            } else {
+                feedbackEl.classList.add('bg-electric-500/15', 'text-electric-300', 'border', 'border-electric-500/30');
+            }
+        }
+
+        // Ambil dan validasi input form
+        function getFormData() {
+            const name = document.getElementById('sender-name').value.trim();
+            const org = document.getElementById('sender-org').value.trim() || '-';
+            const subject = document.getElementById('sender-subject').value;
+            const message = document.getElementById('sender-message').value.trim();
+
+            if (!name || !message) {
+                showFeedback('Mohon lengkapi Nama Lengkap dan Pesan Detail terlebih dahulu.', true);
+                return null;
+            }
+            return { name, org, subject, message };
+        }
+
+        // Kirim pesan ke WhatsApp (+62 882-3263-0961 -> 6288232630961)
+        function sendToWhatsApp() {
+            const data = getFormData();
+            if (!data) return;
+
+            const phone = '6288232630961';
+            const text = `Halo Rian Hardi Prabowo, saya ingin terhubung untuk kolaborasi.%0A%0A` +
+                         `*Nama:* ${encodeURIComponent(data.name)}%0A` +
+                         `*Instansi:* ${encodeURIComponent(data.org)}%0A` +
+                         `*Keperluan:* ${encodeURIComponent(data.subject)}%0A` +
+                         `*Pesan Detail:*%0A${encodeURIComponent(data.message)}`;
+
+            showFeedback('Membuka WhatsApp untuk mengirim pesan...', false);
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+
+        // Kirim pesan ke Email (rianhardiprabowo06@gmail.com)
+        function sendToEmail() {
+            const data = getFormData();
+            if (!data) return;
+
+            const email = 'rianhardiprabowo06@gmail.com';
+            const mailSubject = encodeURIComponent(`[Kolaborasi Portfolio] ${data.subject} - ${data.name}`);
+            const mailBody = encodeURIComponent(
+                `Halo Rian Hardi Prabowo,\n\n` +
+                `Perkenalkan, saya:\n` +
+                `Nama: ${data.name}\n` +
+                `Instansi/Perusahaan: ${data.org}\n` +
+                `Subjek/Keperluan: ${data.subject}\n\n` +
+                `Pesan Detail:\n${data.message}\n\n` +
+                `Terima kasih.`
+            );
+
+            showFeedback('Membuka aplikasi Email...', false);
+            window.location.href = `mailto:${email}?subject=${mailSubject}&body=${mailBody}`;
+        }
+    </script>
+</body>
+</html>
